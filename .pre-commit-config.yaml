@@ -88,3 +88,9 @@ repos:
       # run that sees an advisory against a dependency no commit touched.
       - id: uphold-supply-chain
       - id: uphold-supply-chain-all
+
+  - repo: https://github.com/ComPWA/taplo-pre-commit
+    rev: v0.9.3
+    hooks:
+      - id: taplo-format
+        stages: [pre-commit, pre-merge-commit, pre-push, manual]

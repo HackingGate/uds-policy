@@ -1,0 +1,4 @@
+[formatting]
+# An array keeps the layout it was written in.
+array_auto_collapse = false
+array_auto_expand = false
