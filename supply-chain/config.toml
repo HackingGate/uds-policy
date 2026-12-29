@@ -34,10 +34,6 @@ criteria = "safe-to-deploy"
 version = "2.5.0"
 criteria = "safe-to-run"
 
-[[exemptions.getrandom]]
-version = "0.4.3"
-criteria = "safe-to-run"
-
 [[exemptions.libc]]
 version = "0.2.189"
 criteria = "safe-to-deploy"
@@ -51,7 +47,7 @@ version = "0.9.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.nix]]
-version = "0.31.3"
+version = "0.32.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.r-efi]]
