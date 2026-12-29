@@ -22,7 +22,7 @@ visibility = "public"
 # Each set is named because taking it is a separate decision:
 #
 #   process-residue -- this crate's value is almost entirely in its comments:
-#                      which behaviour exists because of which failure, and what
+#                      which behavior exists because of which failure, and what
 #                      breaks if it is "simplified". Those are the notes someone
 #                      reads while deciding whether to change a line, and
 #                      residue in them is read as part of the answer.
@@ -53,7 +53,7 @@ visibility = "public"
 #                      `no-published-private-repo-names`, which reads the same
 #                      owner list as the `private-names` guards and applies it to
 #                      a pull-request body -- the seam that let the private
-#                      organisation this crate was extracted from reach this
+#                      organization this crate was extracted from reach this
 #                      repository's pull request in the first place.
 sets = ["process-residue", "code-residue", "credentials", "unmanaged-pins", "hand-rolled-toolchain", "commit-message-residue", "invisible-characters", "unreviewed-history", "private-names", "published-text", "stale-pins", "unowned-push"]
 
@@ -89,7 +89,7 @@ sets = ["process-residue", "code-residue", "credentials", "unmanaged-pins", "han
 #
 # A git hook cannot see a pull-request body. `gh pr create` hands text straight
 # to a public API without passing a single seam, and that is exactly how the
-# private organisation this crate was extracted from reached this repository's
+# private organization this crate was extracted from reached this repository's
 # pull request while every git-side guard was green.
 #
 # The three checkers arrive with the `published-text` set and are not written
@@ -125,6 +125,16 @@ about what it serves.
 regexp = '(?i)vfio|libvirt|route.?config|network'
 files.include = ["src", "examples", "tests"]
 files.min_selected = 1
+
+# The text `gh` publishes, which no file hook sees. typos exits 2 on a finding
+# and 1 or 78 when it could not look; a checker here answers 1 and 2.
+[rule.american-spelling-in-published-text]
+exec = '''mise exec "aqua:crate-ci/typos@1.53.0" -- typos --format brief - >&2; case $? in 0) ;; 2) exit 1 ;; *) exit 2 ;; esac'''
+message = "Write American English. A name that is right as it stands goes in _typos.toml."
+subjects = ["title", "text"]
+command.before = ["gh pr create", "gh pr edit", "gh issue create", "gh issue edit", "gh release create", "gh release edit"]
+command.scope = "always"
+
 
 [[shim]]
 command = "gh"

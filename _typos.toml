@@ -1,0 +1,8 @@
+# American spelling, checked by typos (https://github.com/crate-ci/typos).
+[default]
+locale = "en-us"
+
+[files]
+# Hidden files are tracked too: workflows, hook configuration, agent settings.
+ignore-hidden = false
+extend-exclude = [".git/", "Cargo.lock"]

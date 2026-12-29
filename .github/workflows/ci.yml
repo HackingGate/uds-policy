@@ -111,7 +111,7 @@ jobs:
         run: cargo +nightly miri setup
       # Everything that touches a socket is `cfg_attr(miri, ignore)`d, which is
       # most of this crate. What is left — the parsers, the liveness arithmetic,
-      # the sanitisers — is exactly the part where a Miri finding would be a
+      # the sanitizers — is exactly the part where a Miri finding would be a
       # real one.
       - name: Run Miri tests
         run: cargo +nightly miri test

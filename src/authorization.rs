@@ -10,7 +10,7 @@
 //!   socket's file mode as the only identity check the daemon has.
 //! * Consulting it for unprivileged calls too means a daemon can refuse an
 //!   unknown peer outright rather than serving reads to it. An authorizer that
-//!   wants the narrower behaviour writes one arm:
+//!   wants the narrower behavior writes one arm:
 //!   `Authorization::Unprivileged => Ok(())`, which is exactly what
 //!   [`AllowSocketPeers`] is.
 //!

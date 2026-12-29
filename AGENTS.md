@@ -43,7 +43,7 @@ possible.
   "convenience" request builder. A generic client immediately wants to know what
   the daemon serves, which is the one thing this crate must not know.
 
-## Behaviour that is not up for simplification
+## Behavior that is not up for simplification
 
 Each of these is here because it was once absent, and each reads like a
 redundant line until it is removed:

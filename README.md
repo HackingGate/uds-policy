@@ -140,7 +140,7 @@ kills a healthy subscription every time the thing it watches is quiet — which 
 precisely when the subscription is most obviously working. A daemon whose streams
 carry a keepalive of their own can opt in.
 
-## Behaviour that looks redundant and is not
+## Behavior that looks redundant and is not
 
 Every item here was once absent, and each reads like a line worth deleting right
 up until it is deleted.
@@ -222,7 +222,7 @@ cargo fmt --check
 ```
 
 Most tests touch a real socket and are `#[cfg_attr(miri, ignore)]`d; what Miri
-still runs is the liveness arithmetic and the sanitisers, where a finding would
+still runs is the liveness arithmetic and the sanitizers, where a finding would
 be a real one. The test that asserts on the *audit trail* runs a daemon in a
 child process and reads its stderr, because a process cannot read its own stderr
 without `unsafe`, and asserting on a log line by calling the function that
