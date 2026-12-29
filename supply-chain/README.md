@@ -34,7 +34,7 @@ the way in.
 
 ## The imports are not decoration
 
-Six organisations publish audits of the crates.io commons: Mozilla, Google, the
+Six organizations publish audits of the crates.io commons: Mozilla, Google, the
 Bytecode Alliance, ISRG, Zcash and Embark. Importing them retired 6 of the 17
 exemptions this store opened with, without anyone here reading a line of
 someone else's code. The 11 that remain are the crates none of those six has

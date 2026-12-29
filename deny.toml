@@ -79,7 +79,7 @@ allow = [
   "Zlib",
   # THIS WORKSPACE'S OWN LICENSE. The sibling crates are pulled in as git
   # dependencies, so cargo-deny sees them exactly as it sees anything from
-  # crates.io and judged them against a list that did not include the licence
+  # crates.io and judged them against a list that did not include the license
   # their authors chose. Leaving it out would have meant 32 rejections that say
   # nothing except that this file had not met the repository yet.
   "GPL-3.0-or-later",
@@ -98,7 +98,7 @@ allow = [
 # emits 44 findings about our own unpublished code and buries the ones about
 # somebody else's.
 private = { ignore = true }
-# A crate whose license text is only 80% recognisable is a crate whose license
+# A crate whose license text is only 80% recognizable is a crate whose license
 # nobody has actually read. The default threshold silently accepts those.
 confidence-threshold = 0.93
 

@@ -31,8 +31,8 @@ rule = "prevent-public-push"
 # are declared in policy/principles.toml and they do fire -- a pull-request body,
 # an issue comment and a branch name all reach a public API without passing a
 # single git hook, which is the seam this crate's own extraction went through: it
-# was carved out of a private organisation, and that organisation's names
-# travelled in the text AROUND the code rather than in it.
+# was carved out of a private organization, and that organization's names
+# traveled in the text AROUND the code rather than in it.
 #
 # But both stand in front of a COMMAND rather than at a git hook, so no runner
 # configuration installs their seam. Their reach is a per-user `uphold shim
@@ -114,7 +114,7 @@ rule = "no-merge-commit"
 # over the staged diff at pre-commit, so a secret is stopped before it is in local
 # history, with gitleaks' token formats, entropy thresholds and allowlists. It
 # carries what `no-committed-secret-material` and `no-committed-auth-key-values`
-# claimed until uphold v1.20.0 deprecated both in gitleaks' favour; they still run
+# claimed until uphold v1.20.0 deprecated both in gitleaks' favor; they still run
 # until the release that removes them, but they no longer carry the claim.
 [[enforce]]
 principle = "least-privilege"
@@ -128,7 +128,7 @@ rule = "no-env-secret-values"
 # One source for a fact, from `process-residue`, `unmanaged-pins` and
 # `hand-rolled-toolchain`
 #
-# This crate's value is largely in its comments: which behaviour exists because
+# This crate's value is largely in its comments: which behavior exists because
 # of which failure, and what breaks if it is "simplified". A date, a status or a
 # tracker state written into one of those is a measurement nothing re-reads,
 # carried downstream as though it were still being taken.

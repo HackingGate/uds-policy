@@ -1,0 +1,14 @@
+# American spelling, checked by typos (https://github.com/crate-ci/typos).
+[default]
+locale = "en-us"
+
+[files]
+# Hidden files are tracked too: workflows, hook configuration, agent settings.
+ignore-hidden = false
+extend-exclude = [".git/", "Cargo.lock"]
+
+# git hands the commit-msg hook the file before cleaning it: its own `#` lines,
+# and under `git commit -v` the diff below the scissors line, are not the message.
+[type.commit-message]
+extend-glob = ["COMMIT_EDITMSG", "MERGE_MSG"]
+extend-ignore-re = ["(?s)# -+ >8 -+\n.*", "(?m)^#.*$"]

@@ -176,7 +176,7 @@ mod tests {
 
     /// A socket file left by a `SIGKILL`ed predecessor is reclaimed; the
     /// process that left it has to be a real one, because the whole test is
-    /// whether an inode that outlived its listener is recognised.
+    /// whether an inode that outlived its listener is recognized.
     #[test]
     #[cfg_attr(miri, ignore = "Miri cannot execute unix sockets")]
     fn a_stale_socket_is_reclaimed() -> Result<(), Box<dyn std::error::Error>> {

@@ -94,3 +94,19 @@ repos:
     hooks:
       - id: taplo-format
         stages: [pre-commit, pre-merge-commit, pre-push, manual]
+
+  # American spelling, and common misspellings, in every tracked file and in the
+  # commit message. _typos.toml holds the dialect and the words that are right.
+  # The upstream default is to rewrite the file; here it only reports.
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.53.0
+    hooks:
+      - id: typos
+        args: [--force-exclude]
+      - id: typos
+        alias: typos-message
+        name: typos (commit message)
+        # Named, because typos looks for its configuration beside the file it is
+        # given, and a worktree's message file is not in the worktree.
+        args: [--config, _typos.toml]
+        stages: [commit-msg]
